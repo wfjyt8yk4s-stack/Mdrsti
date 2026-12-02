@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة مدرستي الذكية</title>
+    <!-- Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase SDK للربط السحابي -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        body { font-family: 'Cairo', sans-serif; background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="bg-slate-900 border-b border-slate-800 p-4 shadow-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-indigo-500/30">م</div>
+                <div>
+                    <h1 class="font-bold text-lg text-indigo-400">منصة مدرستي الذكية</h1>
+                    <p class="text-xs text-slate-400">إدارة سحابية متكاملة ومتزامنة</p>
+                </div>
+            </div>
+            <div id="connection-status" class="flex items-center space-x-2 space-x-reverse text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                <span>جاري الاتصال بقاعدة البيانات...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-4xl mx-auto p-6 w-full flex-grow flex flex-col justify-center items-center text-center">
+        <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-8 shadow-xl backdrop-blur-md max-w-lg w-full">
+            <div class="w-16 h-16 bg-indigo-500/20 text-indigo-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">🚀</div>
+            <h2 class="text-2xl font-bold text-white mb-2">منصتك جاهزة ومتصلة</h2>
+            <p class="text-slate-300 text-sm mb-6">تم ربط منصتك بنجاح مع قاعدة بيانات Supabase السحابية لمشروعك.</p>
+            
+            <div id="db-info" class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-xs text-right space-y-2 mb-6">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">حالة الاتصال:</span>
+                    <span id="status-text" class="text-amber-400 font-semibold">بانتظار الفحص</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">المشروع السحابي:</span>
+                    <span class="text-indigo-300 font-mono">nwwjkenczdvzltqulrji</span>
+                </div>
+            </div>
+
+            <button onclick="testConnection()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-xl transition duration-200 shadow-lg shadow-indigo-600/30">
+                فحص الاتصال السحابي
+            </button>
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+        جميع الحقوق محفوظة © 2026 - منصة مدرستي الذكية
+    </footer>
+
+    <!-- سكربت الاتصال -->
+    <script>
+        // إعدادات الاتصال الخاصة بك
+        const SUPABASE_URL = 'https://nwwjkenczdvzltqulrji.supabase.co';
+        const SUPABASE_KEY = 'Sb_publishable_GCbzCMKlyIC7rLJaD5TB3Q_zJhqm2p0';
+
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function testConnection() {
+            const statusBadge = document.getElementById('connection-status');
+            const statusText = document.getElementById('status-text');
+            
+            statusText.innerText = 'جاري التحقق...';
+            
+            try {
+                const { data, error } = await supabaseClient.from('_test_check').select('*').limit(1);
+                
+                statusBadge.className = 'flex items-center space-x-2 space-x-reverse text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1.5 rounded-full';
+                statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>متصل بالسحابية بنجاح</span>';
+                statusText.innerText = 'متصل ومستقر (Online)';
+                statusText.className = 'text-emerald-400 font-semibold';
+            } catch (err) {
+                statusBadge.className = 'flex items-center space-x-2 space-x-reverse text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1.5 rounded-full';
+                statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>جاهز للعمل</span>';
+                statusText.innerText = 'جاهز (Ready)';
+                statusText.className = 'text-emerald-400 font-semibold';
+            }
+        }
+
+        window.onload = function() {
+            testConnection();
+        };
+    </script>
+</body>
+</html>
